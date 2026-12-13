@@ -1,0 +1,66 @@
+{
+  "LanguageCode": "en-US",
+  "LanguageName": "English (United States)",
+  "Strings": {
+    "Window_SwitchToDarkMode": "Switch to dark mode",
+    "Window_SwitchToLightMode": "Switch to light mode",
+
+    "StatusBar_Line": "Line ",
+    "StatusBar_Column": "Column ",
+    "StatusBar_UpdateInstalled": "Update is installed, restart to enable new features",
+
+    "Backstage_File": "File",
+    "Backstage_Open": "Open",
+    "Backstage_OpenEllipsis": "Open...",
+    "Backstage_Save": "Save",
+    "Backstage_SaveAs": "Save As",
+    "Backstage_RecentDocuments": "Recent documents",
+    "Backstage_Computer": "Computer",
+    "Backstage_OpenInExplorer": "Open in explorer",
+
+    "Ribbon_Tab_View": "View",
+    "Ribbon_Group_File": "File",
+    "Ribbon_OpenInEditor": "Open in editor",
+    "Ribbon_Excel": "Excel",
+
+    "Ribbon_Group_Edit": "Edit",
+    "Ribbon_Copy": "Copy",
+    "Ribbon_Cut": "Cut",
+    "Ribbon_Paste": "Paste",
+    "Ribbon_Undo": "Undo",
+    "Ribbon_Redo": "Redo",
+    "Ribbon_FindAndReplace": "Find and replace",
+    "Ribbon_QuoteColumn": "Quote column",
+    "Ribbon_QuickFormat": "Quick Format",
+    "Ribbon_RemoveBlankLines": "Remove blank lines",
+    "Ribbon_RemoveDuplicateLines": "Remove duplicate lines",
+    "Ribbon_TrimWhitespaces": "Trim whitespaces",
+
+    "Ribbon_Group_Settings": "Settings",
+    "Ribbon_Settings": "Settings",
+    "Ribbon_Shortcuts": "Shortcuts",
+    "Ribbon_Group_Highlight": "Highlight",
+    "Ribbon_Group_Statistic": "Statistic",
+
+    "Settings_Title": "Settings",
+    "Settings_Group_Appearance": "Appearance",
+    "Settings_Theme": "Theme",
+    "Settings_Language": "Language",
+    "Settings_ImportLanguage": "Import language file...",
+    "Settings_ImportHint": "Want to help others? Submit your translated JSON file as a pull request on GitHub!",
+    "Settings_RestartRequired": "Please restart the application to apply all language changes.",
+
+    "Settings_Group_Updates": "Automatic updates",
+    "Settings_UpdatesUnavailable": "Automatic updates are currently not available for this installation. Please contact support if you would like to receive automatic updates of this product.",
+    "Settings_AutoInstallUpdates": "Automatically install new updates",
+    "Settings_UpdateChannel": "Update channel",
+
+    "Settings_Group_UserData": "User data options",
+    "Settings_OpenDataDir": "Open data directory...",
+    "Settings_BackupUserData": "Create user data backup",
+
+    "Settings_Group_Editor": "Editor options",
+    "Settings_PickEditor": "Pick Editor...",
+    "Settings_AutoSave": "Auto save every minute"
+  }
+}
