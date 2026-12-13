@@ -7,7 +7,7 @@
                 <ResourceDictionary Source="/Themes/Generic.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="AccentColorBrush" Color="#19B493" />
+            <SolidColorBrush x:Key="AccentColorBrush" Color="#0097A7" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
