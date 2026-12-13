@@ -24,9 +24,8 @@
                 public const bool CheckForUpdatesDefaultValue = true;
 
                 public static readonly ImmutableArray<UpdateChannel> AvailableChannels = ImmutableArray.Create(
-                    new UpdateChannel("Stable", "https://downloads.wildgums.com/csvtexteditor/stable"),
-                    new UpdateChannel("Beta", "https://downloads.wildgums.com/csvtexteditor/beta"),
-                    new UpdateChannel("Alpha", "https://downloads.wildgums.com/csvtexteditor/alpha")
+                    new UpdateChannel("Stable", "https://github.com/Chaikobar/CsvTextEditor--Community-Edition"),
+                    new UpdateChannel("Beta", "https://github.com/Chaikobar/CsvTextEditor--Community-Edition")
                 );
 
                 public static readonly UpdateChannel DefaultChannel = AvailableChannels[0];
