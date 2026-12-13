@@ -1,12 +1,12 @@
-﻿<catel:UserControl x:Class="CsvTextEditor.Views.WindowCommandsView"
-                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+<catel:UserControl x:Class="CsvTextEditor.Views.WindowCommandsView"
+                   xmlns="http://microsoft.com"
+                   xmlns:x="http://microsoft.com"
+                   xmlns:mc="http://openxmlformats.org" 
+                   xmlns:d="http://microsoft.com" 
                    xmlns:local="clr-namespace:CsvTextEditor" 
-                   xmlns:orctheming="http://schemas.wildgums.com/orc/theming" 
-                   xmlns:catel="http://schemas.catelproject.com"
-                   xmlns:gumui="http://schemas.wildgums.com/gum/ui"
+                   xmlns:orctheming="http://wildgums.com" 
+                   xmlns:catel="http://catelproject.com"
+                   xmlns:gumui="http://wildgums.com"
                    mc:Ignorable="d" 
                    d:DesignHeight="450" d:DesignWidth="800">
 
@@ -15,7 +15,7 @@
             <Button Style="{DynamicResource Fluent.Ribbon.Styles.WindowCommands.Button}"
                     Command="{Binding SwitchTheme}"
                     Visibility="{Binding IsInDarkMode, Converter={catel:BooleanToCollapsingVisibilityConverter}, ConverterParameter=True}"
-                    ToolTip="Switch to dark mode">
+                    ToolTip="{catel:LanguageBinding Window_SwitchToDarkMode}">
                 <Image Width="16" Height="16" 
                        Source="{orctheming:FontImage {x:Static local:FontAwesome.MoonO}, FontFamily=FontAwesome}" />
             </Button>
@@ -23,7 +23,7 @@
             <Button Style="{DynamicResource Fluent.Ribbon.Styles.WindowCommands.Button}"
                     Command="{Binding SwitchTheme}"
                     Visibility="{Binding IsInDarkMode, Converter={catel:BooleanToCollapsingVisibilityConverter}}"
-                    ToolTip="Switch to light mode">
+                    ToolTip="{catel:LanguageBinding Window_SwitchToLightMode}">
                 <Image Width="16" Height="16" 
                        Source="{orctheming:FontImage {x:Static local:FontAwesome.SunO}, FontFamily=FontAwesome}" />
             </Button>
