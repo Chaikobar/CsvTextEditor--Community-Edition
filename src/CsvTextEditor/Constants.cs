@@ -13,10 +13,16 @@
             public static class General
             {
                 public const string EnableAnalytics = "General.EnableAnalytics";
-                public const bool EnableAnalyticsDefaultValue = true;
+                public const bool EnableAnalyticsDefaultValue = false;
 
                 public const string ThemeBaseColor = "General.ThemeBaseColor";
-                public const string ThemeBaseColorDefaultValue = "Light";
+                public const string ThemeBaseColorDefaultValue = "System";
+
+                public static readonly ImmutableArray<string> AvailableThemeBaseColors = ImmutableArray.Create(
+                    "System",
+                    "Light",
+                    "Dark"
+                );
             }
 
             public static class AutomaticUpdates
