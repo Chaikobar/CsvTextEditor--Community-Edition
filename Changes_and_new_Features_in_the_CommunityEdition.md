@@ -1,24 +1,25 @@
-﻿
-### **Changes for the "Community Edition" Release**
+<html>
+<br>
+<h1><strong>Changes for the "Community Edition" Release</strong></h1>
+<br>
+<br>
+<h3>"<strong>ReadMe.md</strong>"</h3>
+<br>
+<strong>Change/add new Title to</strong>:  
+<br>
+<br>
+<h2>CsvTextEditor Community Edition (Init-Release v1)</h2>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+<h3><strong>SolutionAssemblyInfo.cs</strong></h3>
 
-
-
-##### "**ReadMe.md**"
-
-**Change/add new Title to**:  
-
-```
-"# CsvTextEditor Community Edition (Init-Release v1)"
-```
-
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **SolutionAssemblyInfo.cs**
-
-**updated**:
+<strong>updated<strong>:
+<br>
 ```
 [assembly: AssemblyCompany("WildGums")]
 [assembly: AssemblyCopyright("Copyright © WildGums 2016 - 2017")]
@@ -28,8 +29,8 @@ ________________________________________________________________________________
 [assembly: AssemblyVersion("1.0")]
 [assembly: AssemblyInformationalVersion("1.0, Nightly, Released on 2013-09-01 13:32")]
 ```
-
-**to**:
+<br>
+<strong>to</strong>:
 
 ```
 [assembly: AssemblyCompany("WildGums | Chaikobar")]
@@ -40,38 +41,41 @@ ________________________________________________________________________________
 [assembly: AssemblyVersion("1.0")]
 [assembly: AssemblyInformationalVersion("1.0, Community-Edition, Released on 2026-12-13 02:32")]
 ```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+<h3><strong>App.xaml</strong></h3>
 
 
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
+<strong>Change the Theme Color</strong>:
+
+```<SolidColorBrush x:Key="AccentColorBrush" Color="#19B493" />```
+
+<strong>to</strong>:
+
+```<SolidColorBrush x:Key="AccentColorBrush" Color="#0097A7" />```      <strong>(Eye-friendly deep cyan-turquoise blue)</strong>
 
 
-##### **App.xaml**
 
-**Change the Theme Color**:
-
-```
-<SolidColorBrush x:Key="AccentColorBrush" Color="#19B493" />
-```
-
-**to**:
-
-`<SolidColorBrush x:Key="AccentColorBrush" Color="#0097A7" />`      # **(Eye-friendly deep cyan-turquoise blue)**
-
-
-App.xaml.cs, SettingsViewModel.cs and SettingsWindow.xaml expanded to
+App.xaml.cs, SettingsViewModel.cs and SettingsWindow.xaml expanded to <br>
 JsonLanguageService and ImportLanguageFile compatibility
 
+<br>
+______________________________________________________________________________________________________________________________________________ 
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
+<h3>"<strong>Constants.cs</strong>"</h3>
 
 
-##### "**Constants.cs**"
-
-**added new Strings**:
+<strong>added new Strings</strong>:
 
 ```
                 public static readonly ImmutableArray<string> AvailableThemeBaseColors = ImmutableArray.Create(
@@ -84,23 +88,20 @@ ________________________________________________________________________________
                 public const string LanguageCodeDefaultValue = "System";
 ```
 
-
 -------------------------------------------------------------------------------------------------------------------
 
-
-**Changed Strings to disable Analytics telemetry**:
+<br>
+<strong>Changed Strings to disable Analytics telemetry</strong>:
 
 ```
                 public const string EnableAnalytics = "General.EnableAnalytics";
                 public const bool EnableAnalyticsDefaultValue = true -to-> false;
 ```
 
-
 -------------------------------------------------------------------------------------------------------------------
 
 
-**Changes UpdateChannel**: (and deleted one of the 3 update channels for a later implemented update checker.)
-
+<strong>Changes UpdateChannel</strong>: (and deleted one of the 3 update channels for a later implemented update checker.)
 
 ```
             public static class AutomaticUpdates
@@ -113,9 +114,7 @@ ________________________________________________________________________________
                     new UpdateChannel("Alpha", "https://downloads.wildgums.com/csvtexteditor/alpha")
                 );
 ```
-
-**to**:
-
+<strong>to</strong>:
 ```
             public static class AutomaticUpdates
             {
@@ -127,12 +126,10 @@ ________________________________________________________________________________
                 );
 ```
 
-
 -------------------------------------------------------------------------------------------------------------------
 
-
-**Added an option to choose between “Dark”, “Light”, or "system Settings"**
-
+<br>
+<strong>Added an option to choose between “Dark”, “Light”, or "system Settings"</strong>
 
 ```
   public static class Settings
@@ -162,9 +159,7 @@ ________________________________________________________________________________
         }
     }"
 ```
-
-**Changed to**:
-
+<strong>Changed to</strong>:
 ```
     public static class Settings
     {
@@ -199,26 +194,26 @@ ________________________________________________________________________________
         }
     }
 ```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+
+<h3><strong>App.xaml.cs</strong></h3>
 
 
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **App.xaml.cs**
-
-
-**Added lines**:
+<strong>Added lines</strong>:
 
 ```
     using Microsoft.Win32;
     using Orc.Theming;
 ```
 
-
 -------------------------------------------------------------------------------------------------------------------
-
+<br>
 
 ```
 	protected override async void OnStartup(StartupEventArgs e)
@@ -244,9 +239,7 @@ ________________________________________________________________________________
             await shellService.CreateAsync<ShellWindow>();
         }
 ```
-
-**to**:
-
+<strong>to</strong>:
 ```
 protected override async void OnStartup(StartupEventArgs e)
         {
@@ -291,18 +284,17 @@ protected override async void OnStartup(StartupEventArgs e)
                 ControlzEx.Theming.ThemeManager.Current.ChangeThemeBaseColor(Current, effectiveTheme);
         }
 ```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
+<h3><strong>SettingsViewModel.cs</strong></h3>
 
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **SettingsViewModel.cs**
-
-**Changes for adding BaseColor and enable the default settings to "System" Color theme**
-
-
+<strong>Changes for adding BaseColor and enable the default settings to "System" Color theme</strong>
 ```
         protected override async Task<bool> SaveAsync()
         {
@@ -314,9 +306,7 @@ ________________________________________________________________________________
 
             return await base.SaveAsync();
 ```
-
-**to**:
-
+<strong>to</strong>:
 ```
         protected override async Task<bool> SaveAsync()
         {
@@ -332,9 +322,8 @@ ________________________________________________________________________________
             return await base.SaveAsync();
 ```
 
-
 -------------------------------------------------------------------------------------------------------------------
-
+<br>
 
 ```
             Title = "Settings";
@@ -354,9 +343,7 @@ ________________________________________________________________________________
             _manageAppDataService.OpenApplicationDataDirectory(Catel.IO.ApplicationDataTarget.UserRoaming);
         }
 ```
-
-**to**:
-
+<strong>to</strong>:
 ```
             Title = "Settings";
         }
@@ -377,25 +364,27 @@ ________________________________________________________________________________
         {
             _manageAppDataService.OpenApplicationDataDirectory(Catel.IO.ApplicationDataTarget.UserRoaming);
         }
-```
+
 
 
 App.xaml.cs, SettingsViewModel.cs and SettingsWindow.xaml expanded to
 JsonLanguageService and ImportLanguageFile compatibility
+```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
+<h3><strong>SettingsWindow.xaml</strong></h3>
 
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **SettingsWindow.xaml**
 
 New GroupBox added and set to "0" to first Position and under it the other Groupbox Entries (resorted)
 
 
-**added Groupbox "0"**:
-
+<strong>added Groupbox "0"</strong>:
 ```
 <GroupBox Grid.Row="0" Header="Appearance">
             <orccontrols:StackGrid>
@@ -412,37 +401,37 @@ New GroupBox added and set to "0" to first Position and under it the other Group
                 <ComboBox ItemsSource="{Binding AvailableThemeBaseColors}" SelectedItem="{Binding ThemeBaseColor}" />
             </orccontrols:StackGrid>
         </GroupBox>
-```
+
 
 
 App.xaml.cs, SettingsViewModel.cs and SettingsWindow.xaml expanded to 
 JsonLanguageService and ImportLanguageFile compatibility
+```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
-
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-##### **MainView.xaml**
-
-**set the Background & Foreground parameters**
+<h3></strong>MainView.xaml</strong></h3>
+<br>
+<br>
+<strong>set the Background & Foreground parameters</strong>
 
 ```
     <csvTextEditor:CsvTextEditorControl x:Name="CsvTextEditor"
         <xamlbehaviors:Interaction.Behaviors>
 ```
-
-**to**:
-
+<strong>to</strong>:
 ```
     <csvTextEditor:CsvTextEditorControl x:Name="CsvTextEditor"
                                         Background="{DynamicResource Orc.Brushes.Control.Background}"
                                         Foreground="{DynamicResource Orc.Brushes.Control.Foreground}">
         <xamlbehaviors:Interaction.Behaviors>
 ```
-
-**enhanced and renewed that later to**:
-
+<strong>enhanced and renewed that later to</strong>:
 ```
     <csvTextEditor:CsvTextEditorControl x:Name="CsvTextEditor">
         <csvTextEditor:CsvTextEditorControl.Style>
@@ -462,26 +451,31 @@ ________________________________________________________________________________
             <behaviors:ExternalFileDragDropBehavior/>
         </xamlbehaviors:Interaction.Behaviors>
     </csvTextEditor:CsvTextEditorControl>
+</code>
 ```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
-  
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **AssemblyInfo.cs**
-
-**Name changes**: 
-
+<h3></strong>AssemblyInfo.cs</strong></h3>
+<br>
+<br>
+<strong>Name changes</strong>: 
+<br>
+    
 ```
 [assembly: AssemblyTitle("Csv Text Editor")]
 [assembly: AssemblyProduct("Csv Text Editor")]
 [assembly: AssemblyDescription("Csv Text Editor")]
 [assembly: NeutralResourcesLanguage("en-US")]
 ```
-
-**to**:
+<br>
+<strong>to</strong>:
+<br>
 
 ```
 [assembly: AssemblyTitle("Csv Text Editor CE")]
@@ -489,42 +483,51 @@ ________________________________________________________________________________
 [assembly: AssemblyDescription("Csv Text Editor Community Edition")]
 [assembly: NeutralResourcesLanguage("en-US")]
 ```
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
+______________________________________________________________________________________________________________________________________________
+<br>
+<br>
 
-
-___________________________________________________________________________________________________________________
-===================================================================================================================
-___________________________________________________________________________________________________________________
-
-
-##### **Select language Feature**:
-
+<h3><strong>Select language Feature:</strong></h3>
+<br>
+<br>
 Created the Folder "Languages" in %ROOT% [CsvTextEditor--Community-Edition]/src/CsvTextEditor/
 to add an 'select Language feature'
-
+<br>
 Create Basic Integration lang*.json:
 			  en-US.json
 			  de-DE.json
-
-
+<br>
+<br>
 -------------------------------------------------------------------------------------------------------------------
+<br>
+<br>
+<strong>Multi-Language Support</strong> (catel:LanguageBinding)
+<br>
+<br>
+<strong>Replaced hardcoded English UI strings in</strong>:
+<br>
 
-
-**Multi-Language Support** (catel:LanguageBinding)
-
-**Replaced hardcoded English UI strings in**:
- 
+```
 WindowCommandsView.xaml
 StatusBarView.xaml
 OpenFileView.xaml
 RecentlyUsedItemsView.xaml
 RibbonView.xaml
 SettingsWindow.xaml
-
+```
+<br>
 with catel:LanguageBinding keys, mapped to bundled and external .json language files (Languages/*.json).
+<br>
+<br>
+<br>
+<strong>Extracted & Mapped String Keys</strong>:
+<br>
 
-
-**Extracted & Mapped String Keys**
-
+```
 Window & Status Bar (WindowCommandsView.xaml, StatusBarView.xaml)
 • Window_SwitchToDarkMode — "Switch to dark mode"
 • Window_SwitchToLightMode — "Switch to light mode"
@@ -571,7 +574,8 @@ Settings Window (SettingsWindow.xaml)
 • Settings_ImportHint — "Want to help others? Submit your translated JSON file as a pull request on GitHub!"
 • Settings_RestartRequired — "Please restart the application to apply all language changes."
 • Settings_Group_Updates — "Automatic updates"
-• Settings_UpdatesUnavailable — "Automatic updates are currently not available for this installation. Please contact support if you would like to receive automatic updates of this product."
+• Settings_UpdatesUnavailable — "Automatic updates are currently not available for this installation. 
+                Please contact support if you would like to receive automatic updates of this product."
 • Settings_AutoInstallUpdates — "Automatically install new updates"
 • Settings_UpdateChannel — "Update channel"
 • Settings_Group_UserData — "User data options"
@@ -580,72 +584,98 @@ Settings Window (SettingsWindow.xaml)
 • Settings_Group_Editor — "Editor options"
 • Settings_PickEditor — "Pick Editor..."
 • Settings_AutoSave — "Auto save every minute"
-
-
+```
+<br>
+<br>
 All UI strings are consolidated into a single language file. 
 You can export and edit this file to create your own translation, or import an existing one.
 The language file must be in .json format and follow standard locale naming conventions 
 (e.g., en-US.json or it-IT.json for Italian). 
+<br>
 To get started, you can use the en-US.json file located in 
+<br>
+
+```
 "%ROOT%/src/CsvTextEditor/Languages" as a template.
+```
+<br>
+<strong>How to apply a Translation</strong>:
+<br>
 
-**How to apply a Translation**:
-
+```
 • Via the app: Use the Import button in the Options menu to load your .json file.
 • Manually: Copy the file into %APPDATA%\CsvTextEditor\Language 
 (which points to AppData\Roaming\CsvTextEditor\Language). 
 The application will detect it automatically.
-
+```
+<br>
 If you create a new translation, please consider submitting a Pull Request to this repository on GitHub. 
 This will help other users run CsvTextEditor in their own language!
-
-
+<br>
+<br>
 -------------------------------------------------------------------------------------------------------------------
+<br>
+<br>
+<h3><strong>Created .cs file "JsonLanguageService.cs" in</strong>:</h3> 
 
+```%ROOT%[CsvTextEditor--Community-Edition]/src/CsvTextEditor/Services```
+<br>
+<br>
+<strong>This script file ensures that the language selection function locates all *.json language files stored in the directories</strong>:  
+<br>
 
-##### **Created .cs file "JsonLanguageService.cs" in**: 
-
-%ROOT%[CsvTextEditor--Community-Edition]/src/CsvTextEditor/Services
-
-**This script file ensures that the language selection function locates all *.json language files stored in the 
-directories**:  
-
-  `"%ROOT%/src/CsvTextEditor/Services"`        or
-	`"[WindowsPartition | Default C:\]Users\%UserName%\AppData\Roaming"  or shortly "%APPDATA%"`
-
+```
+  "%ROOT%/src/CsvTextEditor/Services"        or
+	"[WindowsPartition | Default C:\]Users\%UserName%\AppData\Roaming"  or shortly "%APPDATA%"
+```
+<br>
 (For all integrated supported languages or your own translations)
-
-
+<br>
+<br>
 -------------------------------------------------------------------------------------------------------------------
-
-
-##### **.csproj**
-
-**ItemGroup added**: 
+<br>
+<br>
+<h3><strong>.csproj</strong></h3>
+<br>
+<strong>ItemGroup added</strong>: 
+<br>
 
 ```
   <ItemGroup>
     <EmbeddedResource Include="Languages\*.json" />
   </ItemGroup>
 ```
-
-
+<br>
+<br>
 -------------------------------------------------------------------------------------------------------------------
-
-
-**Created first state language database for main V1 Init-Release**:
-
+<br>
+<br>
+<strong>Created first state language database for main V1 Init-Release</strong>:
+<br>
 en-US.json
 de-DE.json
-
+<br>
 can expanded at any time (Import file function)
 
+```
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 -------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------
+<br>
+<br>
+<br>
+<br>
+<br>
+</html>
 
 
 
