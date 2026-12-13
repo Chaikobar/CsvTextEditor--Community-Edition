@@ -55,10 +55,39 @@ namespace CsvTextEditor.Services
         public JsonLanguageService()
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            CustomLanguagesDirectory = Path.Combine(appData, "CsvTextEditor", "Languages");
+            CustomLanguagesDirectory = Path.Combine(appData, "CsvTextEditor-CE", "Languages");
             Directory.CreateDirectory(CustomLanguagesDirectory);
 
+#if DEBUG
+            ExtractEmbeddedLanguagesToAppData();
+#endif
+
             ReloadLanguages();
+        }
+
+        private void ExtractEmbeddedLanguagesToAppData()
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+            var resourceNames = assembly.GetManifestResourceNames()
+                .Where(r => r.Contains(".Languages.") && r.EndsWith(".json", StringComparison.OrdinalIgnoreCase));
+
+            foreach (var resName in resourceNames)
+            {
+                var parts = resName.Split('.');
+                if (parts.Length < 3) continue;
+
+                var fileName = $"{parts[parts.Length - 2]}.{parts[parts.Length - 1]}";
+                var targetPath = Path.Combine(CustomLanguagesDirectory, fileName);
+
+                if (!File.Exists(targetPath))
+                {
+                    using var stream = assembly.GetManifestResourceStream(resName);
+                    if (stream is null) continue;
+
+                    using var fileStream = File.Create(targetPath);
+                    stream.CopyTo(fileStream);
+                }
+            }
         }
 
         public IReadOnlyList<LanguageFileModel> AvailableLanguages =>
@@ -82,7 +111,7 @@ namespace CsvTextEditor.Services
                 TryRegisterJson(reader.ReadToEnd());
             }
 
-            // 2. Load external/imported languages ​​from %AppData%
+            // 2. Load external/imported languages from %AppData%
             if (Directory.Exists(CustomLanguagesDirectory))
             {
                 foreach (var file in Directory.GetFiles(CustomLanguagesDirectory, "*.json"))
