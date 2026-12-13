@@ -1,4 +1,4 @@
-﻿namespace CsvTextEditor
+namespace CsvTextEditor
 {
     using System;
     using System.Globalization;
@@ -110,6 +110,7 @@
                     services.AddSingleton<IAboutInfoService, AboutInfoService>();
                     services.AddSingleton<IRibbonService, RibbonService>();
                     services.AddSingleton<IApplicationInitializationService, ApplicationInitializationService>();
+                    services.AddSingleton<JsonLanguageService>();
 
                     services.AddSingleton<ProjectManagementCloseApplicationWatcher>();
                     services.AddSingleton<CsvTextEditorAutoCompleteProjectWatcher>();
@@ -140,11 +141,16 @@
             serviceProvider.CreateTypesThatMustBeConstructedAtStartup();
 
             var languageService = serviceProvider.GetRequiredService<ILanguageService>();
+            var jsonLanguageService = serviceProvider.GetRequiredService<JsonLanguageService>();
+            jsonLanguageService.RegisterWithCatel(languageService);
 
-            // Note: it's best to use .CurrentUICulture in actual apps since it will use the preferred language
-            // of the user. But in order to demo multilingual features for devs (who mostly have en-US as .CurrentUICulture),
-            // we use .CurrentCulture for the sake of the demo
-            languageService.PreferredCulture = CultureInfo.CurrentCulture;
+            var configuredLanguage = configurationService.GetRoamingValue(
+                Settings.Application.General.LanguageCode,
+                Settings.Application.General.LanguageCodeDefaultValue);
+
+            languageService.PreferredCulture = string.Equals(configuredLanguage, "System", StringComparison.OrdinalIgnoreCase)
+                ? CultureInfo.CurrentUICulture
+                : new CultureInfo(configuredLanguage);
             languageService.FallbackCulture = new CultureInfo("en-US");
 
             var shellService = serviceProvider.GetRequiredService<IShellService>();
@@ -162,8 +168,8 @@
                 effectiveTheme = (value is int intValue && intValue == 0) ? "Dark" : "Light";
             }
 
-                ThemeManager.Current.SynchronizeTheme();
-                ControlzEx.Theming.ThemeManager.Current.ChangeThemeBaseColor(Current, effectiveTheme);
+            ThemeManager.Current.SynchronizeTheme();
+            ControlzEx.Theming.ThemeManager.Current.ChangeThemeBaseColor(Current, effectiveTheme);
         }
         
         protected override async void OnExit(ExitEventArgs e)
