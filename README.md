@@ -1,4 +1,8 @@
-# CsvTextEditor
+# CsvTextEditor Community Edition (Init-Release v1) 
+Community fork of WildGums/CsvTextEditor — featuring pre-built releases, updated dependencies, and a fresh teal UI theme.
+
+Original repository: [WildGums CsvTextEditor](https://github.com/WildGums/CsvTextEditor)
+
 
 Is a free, simple to use csv text editor application.
 
