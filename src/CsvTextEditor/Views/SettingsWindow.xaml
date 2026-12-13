@@ -9,13 +9,30 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="500" />
         </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Appearance">
+            <orccontrols:StackGrid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" MinWidth="300" />
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Theme" />
+                <ComboBox ItemsSource="{Binding AvailableThemeBaseColors}" SelectedItem="{Binding ThemeBaseColor}" />
+            </orccontrols:StackGrid>
+        </GroupBox>
         
-        <GroupBox Grid.Row="0" Header="Automatic updates">
+        <GroupBox Grid.Row="1" Header="Automatic updates">
             <StackPanel Orientation="Vertical">
                 <Label Visibility="{Binding IsUpdateSystemAvailable, Converter={catel:BooleanToCollapsingVisibilityConverter}, ConverterParameter=false}" HorizontalAlignment="Left">
                     <TextBlock TextWrapping="Wrap">
@@ -43,7 +60,7 @@
             </StackPanel>
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Header="User data options">
+        <GroupBox Grid.Row="2" Header="User data options">
             <orccontrols:StackGrid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -59,7 +76,7 @@
             </orccontrols:StackGrid>
         </GroupBox>
 
-        <GroupBox Grid.Row="2" Header="Editor options">
+        <GroupBox Grid.Row="3" Header="Editor options">
             <orccontrols:StackGrid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -81,6 +98,3 @@
     </Grid>
 
 </catel:DataWindow>
-
-
-
