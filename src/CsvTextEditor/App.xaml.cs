@@ -15,8 +15,10 @@
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Hosting;
     using Microsoft.Extensions.Logging;
+    using Microsoft.Win32;
     using Orc;
     using Orc.ProjectManagement;
+    using Orc.Theming;
     using Orchestra;
     using Orchestra.Logging;
     using Orchestra.Views;
@@ -130,6 +132,11 @@
             var configurationService = serviceProvider.GetRequiredService<IConfigurationService>();
             await configurationService.LoadAsync();
 
+            var configuredTheme = configurationService.GetRoamingValue(
+                Settings.Application.General.ThemeBaseColor,
+                Settings.Application.General.ThemeBaseColorDefaultValue);
+            ApplyConfiguredTheme(configuredTheme);
+
             serviceProvider.CreateTypesThatMustBeConstructedAtStartup();
 
             var languageService = serviceProvider.GetRequiredService<ILanguageService>();
@@ -143,7 +150,22 @@
             var shellService = serviceProvider.GetRequiredService<IShellService>();
             await shellService.CreateAsync<ShellWindow>();
         }
+        
+        public static void ApplyConfiguredTheme(string configuredTheme)
+        {
+            var effectiveTheme = configuredTheme;
 
+            if (string.Equals(configuredTheme, "System", StringComparison.OrdinalIgnoreCase))
+            {
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+                var value = key?.GetValue("AppsUseLightTheme");
+                effectiveTheme = (value is int intValue && intValue == 0) ? "Dark" : "Light";
+            }
+
+                ThemeManager.Current.SynchronizeTheme();
+                ControlzEx.Theming.ThemeManager.Current.ChangeThemeBaseColor(Current, effectiveTheme);
+        }
+        
         protected override async void OnExit(ExitEventArgs e)
         {
             using (_host)
