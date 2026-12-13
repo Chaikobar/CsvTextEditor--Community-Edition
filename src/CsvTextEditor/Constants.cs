@@ -23,6 +23,9 @@
                     "Light",
                     "Dark"
                 );
+
+                public const string LanguageCode = "General.LanguageCode";
+                public const string LanguageCodeDefaultValue = "System";
             }
 
             public static class AutomaticUpdates
