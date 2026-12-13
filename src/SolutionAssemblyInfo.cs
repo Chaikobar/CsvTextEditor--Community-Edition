@@ -14,8 +14,8 @@ using System.Resources;
 ////[assembly: AssemblyProduct("DEFINED IN ACTUAL ASSEMBLYINFO")]
 ////[assembly: AssemblyDescription("DEFINED IN ACTUAL ASSEMBLYINFO")]
 
-[assembly: AssemblyCompany("WildGums")]
-[assembly: AssemblyCopyright("Copyright © WildGums 2016 - 2017")]
+[assembly: AssemblyCompany("WildGums | Chaikobar")]
+[assembly: AssemblyCopyright("Copyright © WildGums 2016 - 2017 | Copyright © Chaikobar 2027 (modifications)")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -30,4 +30,4 @@ using System.Resources;
 // by using the '*' as shown below:
 
 [assembly: AssemblyVersion("1.0")]
-[assembly: AssemblyInformationalVersion("1.0, Nightly, Released on 2013-09-01 13:32")]
+[assembly: AssemblyInformationalVersion("1.0, Community-Edition, Released on 2027-12-13 02:29")]
