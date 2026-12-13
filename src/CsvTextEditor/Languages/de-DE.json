@@ -1,0 +1,66 @@
+{
+  "LanguageCode": "de-DE",
+  "LanguageName": "Deutsch (Deutschland)",
+  "Strings": {
+    "Window_SwitchToDarkMode": "Zum dunklen Modus wechseln",
+    "Window_SwitchToLightMode": "Zum hellen Modus wechseln",
+
+    "StatusBar_Line": "Zeile ",
+    "StatusBar_Column": "Spalte ",
+    "StatusBar_UpdateInstalled": "Update installiert – bitte neu starten, um neue Funktionen zu aktivieren",
+
+    "Backstage_File": "Datei",
+    "Backstage_Open": "Öffnen",
+    "Backstage_OpenEllipsis": "Öffnen...",
+    "Backstage_Save": "Speichern",
+    "Backstage_SaveAs": "Speichern unter",
+    "Backstage_RecentDocuments": "Zuletzt verwendet",
+    "Backstage_Computer": "Computer",
+    "Backstage_OpenInExplorer": "Im Explorer öffnen",
+
+    "Ribbon_Tab_View": "Start",
+    "Ribbon_Group_File": "Datei",
+    "Ribbon_OpenInEditor": "Im Editor öffnen",
+    "Ribbon_Excel": "Excel",
+
+    "Ribbon_Group_Edit": "Bearbeiten",
+    "Ribbon_Copy": "Kopieren",
+    "Ribbon_Cut": "Ausschneiden",
+    "Ribbon_Paste": "Einfügen",
+    "Ribbon_Undo": "Rückgängig",
+    "Ribbon_Redo": "Wiederholen",
+    "Ribbon_FindAndReplace": "Suchen und ersetzen",
+    "Ribbon_QuoteColumn": "Spalte in Anführungszeichen",
+    "Ribbon_QuickFormat": "Schnellformat",
+    "Ribbon_RemoveBlankLines": "Leere Zeilen entfernen",
+    "Ribbon_RemoveDuplicateLines": "Doppelte Zeilen entfernen",
+    "Ribbon_TrimWhitespaces": "Leerzeichen am Rand entfernen",
+
+    "Ribbon_Group_Settings": "Einstellungen",
+    "Ribbon_Settings": "Optionen",
+    "Ribbon_Shortcuts": "Tastenkürzel",
+    "Ribbon_Group_Highlight": "Hervorheben",
+    "Ribbon_Group_Statistic": "Statistik",
+
+    "Settings_Title": "Einstellungen",
+    "Settings_Group_Appearance": "Darstellung",
+    "Settings_Theme": "Farbschema",
+    "Settings_Language": "Sprache",
+    "Settings_ImportLanguage": "Sprachdatei importieren...",
+    "Settings_ImportHint": "Möchtest du anderen helfen? Lade deine übersetzte JSON-Datei als Pull Request auf GitHub hoch!",
+    "Settings_RestartRequired": "Bitte starte die Anwendung neu, damit alle Sprachänderungen vollständig übernommen werden.",
+
+    "Settings_Group_Updates": "Automatische Updates",
+    "Settings_UpdatesUnavailable": "Automatische Updates sind für diese Installation derzeit nicht verfügbar.",
+    "Settings_AutoInstallUpdates": "Neue Updates automatisch installieren",
+    "Settings_UpdateChannel": "Update-Kanal",
+
+    "Settings_Group_UserData": "Benutzerdaten",
+    "Settings_OpenDataDir": "Datenordner öffnen...",
+    "Settings_BackupUserData": "Sicherung der Benutzerdaten erstellen",
+
+    "Settings_Group_Editor": "Editor-Optionen",
+    "Settings_PickEditor": "Editor auswählen...",
+    "Settings_AutoSave": "Jede Minute automatisch speichern"
+  }
+}
