@@ -40,6 +40,9 @@
         public List<UpdateChannel> AvailableUpdateChannels { get; private set; }
         public UpdateChannel UpdateChannel { get; set; }
 
+        public List<string> AvailableThemeBaseColors { get; private set; }
+        public string ThemeBaseColor { get; set; }
+
         public Command OpenApplicationDataDirectory { get; private set; }
 
         private void OnOpenApplicationDataDirectoryExecute()
@@ -79,6 +82,11 @@
             AvailableUpdateChannels = new List<UpdateChannel>(_updateService.AvailableChannels);
             UpdateChannel = _updateService.CurrentChannel;
 
+            AvailableThemeBaseColors = new List<string>(Settings.Application.General.AvailableThemeBaseColors);
+            ThemeBaseColor = _configurationService.GetRoamingValue(
+                Settings.Application.General.ThemeBaseColor,
+                Settings.Application.General.ThemeBaseColorDefaultValue);
+
             CustomEditor = _configurationService.GetRoamingValue<string>(Configuration.CustomEditor);
             AutoSaveEditor = _configurationService.GetRoamingValue(Configuration.AutoSaveEditor, Configuration.AutoSaveEditorDefaultValue);
         }
@@ -87,6 +95,9 @@
         {
             _updateService.IsCheckForUpdatesEnabled = CheckForUpdates;
             _updateService.CurrentChannel = UpdateChannel;
+
+            _configurationService.SetRoamingValue(Settings.Application.General.ThemeBaseColor, ThemeBaseColor);
+            App.ApplyConfiguredTheme(ThemeBaseColor);
 
             _configurationService.SetRoamingValue(Configuration.CustomEditor, CustomEditor);
             _configurationService.SetRoamingValue(Configuration.AutoSaveEditor, AutoSaveEditor);
