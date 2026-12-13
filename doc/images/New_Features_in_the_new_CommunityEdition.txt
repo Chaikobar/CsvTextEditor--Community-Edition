@@ -1,0 +1,12 @@
+Placeholder for Feature image  .png
+
+Added 2 (1) new Theme color styles   "Dark" & "System" 
+
+Default is now the Setting "System" this check your preferred System setting and set automatically the right color Theme.
+
+Added a real new color Theme: "Dark" this Theme set the background to an darker Themestyle
+
+Change the Theme from Color="#19B493" (MintGreen similar to MS.Excel, to an distinctive color selection Color="#0097A7" (Deep Cyan-Turquoise)
+
+Added an Language Selector Feature for a Settings option to set an available Language or import your own translation
+(Use the en-US.json as preset for an translation, than add via "Import" Button in the Settings screen or copy to AppData application folder)
