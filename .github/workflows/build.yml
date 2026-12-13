@@ -74,9 +74,6 @@ jobs:
           path: hubactions.json
           if-no-files-found: error
 
-          $secretsJson = ConvertTo-Json -InputObject $secretVariables -Compress -Depth 5 -AsArray
-          Add-Content -Path $env:GITHUB_OUTPUT -Value "secrets=$secretsJson"
-
       - name: Calculate NuGet variables
         id: calculate-nuget-variables
         shell: pwsh
